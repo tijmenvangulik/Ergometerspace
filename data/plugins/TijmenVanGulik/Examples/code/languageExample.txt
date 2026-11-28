@@ -1,0 +1,28 @@
+// Ergometer Space example plugin: Language translation example
+// Example how to make a translation file
+// Version 1.1. Install it in the app from: https://tijmenvangulik.github.io/Ergometerspace/data/plugins/TijmenVanGulik/Examples/languageExample.json
+//=== TYPESCRIPT ===
+namespace tijmenvanguli_local2 {
+
+    export class MessagesNL2 extends local.Messages {
+        speak_language_id = "nl-NL";
+        //override the default english texts (see local.Messages)
+        advisor_useYourLegsMore = "meer benen in het begin";
+        advisor_moreTrunkAfterLegs = "meer rug na benen";
+        advisor_moreArmsAfterTrunk = "meer armen na rug";
+        advisor_postpone_trunk= "rug later";
+        advisor_postpone_arms= "armen later";
+        advisor_accelerate_legs= "versnel benen";
+        advisor_trunk_earlier= "rug eerder";
+        advisor_less_arms= "minder armen";
+        advisor_greate_stroke= "goede haal!";
+        advisor_use_more_trunk= "gebruik meer rug na de trap.";
+        advisor_more_trunk_and_arms_after_legs = "meer rug en armen na benen";
+    }
+    var messagesNL2 = new MessagesNL2("nl2","Nederlands2");
+
+}
+//=== HTML ===
+
+//=== CSS ===
+

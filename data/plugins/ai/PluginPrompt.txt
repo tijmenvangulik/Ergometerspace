@@ -22,7 +22,10 @@ Keep the existing widget ids (the second argument of `register`): they are saved
 # The plugin API
 
 The API of the app is described in the TypeScript definition file `ErgometerApp.d.ts`. It is attached to this chat; if it is not, read it here: {{definitionsUrl}}
-Only use classes, methods and events that exist in that file. More background: {{docsUrl}}
+Only use classes, methods and events that exist in that file.
+
+The plugin reference explains how plugins and widgets work, the rowing data and events, and has a list of example plugins with links to their complete code (plain text): https://tijmenvangulik.github.io/Ergometerspace/PLUGIN_REFERENCE.html
+If you can read web pages, read the reference and the examples that are closest to what is asked, and follow how they do it.
 
 Libraries that are loaded and can be used (global, no imports): jQuery 3 (`$`), Highcharts 5, OpenLayers 4 (`ol`), Bootstrap 3 and bootstrap-dialog.
 

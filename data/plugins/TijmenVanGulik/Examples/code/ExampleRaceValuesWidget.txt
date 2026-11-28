@@ -1,0 +1,337 @@
+// Ergometer Space example plugin: Row together race values example
+// Example of how to get the values of a race (the values of all other rowers) This should give you an start on writing row together widgets
+// Version 1.1. Install it in the app from: https://tijmenvangulik.github.io/Ergometerspace/data/plugins/TijmenVanGulik/Examples/ExampleRaceValuesWidget.json
+//=== TYPESCRIPT ===
+namespace ergometerWidgets {
+    
+    type JQuery = any;
+    declare var $ : any;
+    export class ExampleRaceValuesRowerData extends ergometerServerClient.SharedRaceRowerData {
+  
+  
+    }
+    export interface ExampleRaceValuesSettings {
+      splitTimeVisible : boolean;
+      splitTimeAverageVisible : boolean;
+      strokesPerMinuteVisible : boolean;
+      workDistanceVisible: boolean;
+      workTimeVisible: boolean;
+      trainingVisible: boolean;
+      dragFactorVisible: boolean;
+    }
+    export class ExampleRaceValuesRowTogether extends ergometerServerClient.SharedRowTogether {
+      _widget : ExampleRaceValuesWidget;
+      
+      constructor (widget : ExampleRaceValuesWidget) {
+        super();
+        this._widget=widget;
+        //create the data of this rower, after the fields of this class are set
+        this.init();
+      }
+      protected createSharedRaceRowerData() : ergometerServerClient.SharedRaceRowerData {
+        return new ExampleRaceValuesRowerData(this);
+      }
+      public raceDataUpdated() {
+        super.raceDataUpdated();
+        this._widget.raceDataUpdated();
+      }
+      public get rowers(): ExampleRaceValuesRowerData[] {
+        return <ExampleRaceValuesRowerData[]>super.getRowersData();
+      }
+      
+      public get myRower() : ExampleRaceValuesRowerData {
+        return <ExampleRaceValuesRowerData>super.getMyRaceData();
+      }
+      public paint() {
+        super.paint();
+        this._widget.paint();
+  
+      }
+    }
+
+
+    export class ExampleRaceValuesWidget  extends ErgometerWidget {
+  
+      private _race : ExampleRaceValuesRowTogether;
+      private _table: HTMLTableElement;
+  
+      private _splitTimeVisible  = true;
+      private _splitTimeAverageVisible  = true;
+      
+      private _dialogSettings : BootstrapDialog;
+      private _strokesPerMinuteVisible =false;
+      private _workDistanceVisible=false;
+      private _workTimeVisible=false;
+      private _trainingVisible=false;
+      private _dragFactorVisible=false;
+      
+      public loaded() {
+        super.loaded();
+        this._race.loaded();
+        this.loadExampleRaceValuesState();
+        this.paint();
+      }
+  
+      public beforeUnload() {
+        super.beforeUnload();
+        this._race.beforeUnload();
+      }
+  
+      public raceDataUpdated() {
+        this.paint();
+      }
+  
+      public paint() {
+        let table=this._table;
+       
+  
+        let iRow=1;
+        this._race.rowers.forEach((rower)=>{
+          
+          if (rower.userName) {
+            let cellNr=0;
+            utilities.setTableCell(table,iRow,cellNr++,rower.userName,"");
+            if (this._splitTimeVisible)        
+              utilities.setTableCell(table,iRow,cellNr++,(typeof rower.speed=='number' && rower.speed>0)?utilities.speedToSplitTime(rower.speed):"","");
+            if (this._splitTimeAverageVisible)                  
+              utilities.setTableCell(table,iRow,cellNr++,(typeof rower.averageSpeed=='number' && rower.averageSpeed>0)?utilities.speedToSplitTime(rower.averageSpeed):"","");
+            
+            if (this._strokesPerMinuteVisible)                  
+              utilities.setTableCell(table,iRow,cellNr++,(typeof rower.strokesPerMinute=='number' && rower.strokesPerMinute>0)?rower.strokesPerMinute.toString():"","");
+            if (this._workDistanceVisible)                  
+              utilities.setTableCell(table,iRow,cellNr++,(typeof rower.workDistance=='number' && rower.workDistance>0)?rower.workDistance.toString():"","");
+            if (this._workTimeVisible) {
+              utilities.setTableCell(table,iRow,cellNr++,(typeof rower.workTime=='object')?utilities.formatRelativeTime(rower.workTime):"","");
+            
+            }                 
+            if (this._trainingVisible)                  
+              utilities.setTableCell(table,iRow,cellNr++,rower.trainingDescription(),"");
+  
+            if (this._dragFactorVisible)                  
+              utilities.setTableCell(table,iRow,cellNr++,(typeof rower.dragFactor=='number' && rower.dragFactor>0)?rower.dragFactor.toString():"","");
+  
+            //remove not needed cells
+            utilities.removeNotSetCells(table,iRow,cellNr);
+            iRow++;
+          }
+          
+        });
+        var headNr=0;
+        utilities.setTableHead(table,headNr++,"Rowers");
+        if (this._splitTimeVisible) 
+           utilities.setTableHead(table,headNr++,"Split");
+        if (this._splitTimeAverageVisible) 
+           utilities.setTableHead(table,headNr++,"Avg split");
+        if (this._strokesPerMinuteVisible)                  
+          utilities.setTableHead(table,headNr++,"Stroke/p/min");
+        if (this._workDistanceVisible)                  
+          utilities.setTableHead(table,headNr++,"Distance");
+        if (this._workTimeVisible)                  
+          utilities.setTableHead(table,headNr++,"Time");
+        if (this._trainingVisible)                  
+          utilities.setTableHead(table,headNr++,"Training");
+   
+        if (this._dragFactorVisible)                  
+          utilities.setTableHead(table,headNr++,"Dragfactor");
+   
+        utilities.removeNotSetHeaders(table,headNr);
+        //remove not needed rows
+        utilities.removeNotSetRows(table,iRow);
+        
+      }
+      
+      public  initEditPropertiesControls(done : ()=>void) {
+    
+        var self=this;
+        
+        
+        this._dialogSettings=dialog.newStandardDialog({
+        title: 'Settings example',
+        message: $('#dialogExampleRaceValuesSettings'),
+        onhide: ()=>{
+            this.updateSettings();
+        },
+        helpText:`This widget show the values of other rowers in the table. Tick the checkboxes display more or less values in the table. 
+`
+        });
+        done();
+      }
+      public openEditProperties() {
+        $('#ExampleRaceValuesSplitTime').prop("checked",this._splitTimeVisible);
+        $('#ExampleRaceValuesSplitTimeAverage').prop("checked",this._splitTimeAverageVisible);
+        
+        $('#ExampleRaceValuesStrokesPerMinute').prop("checked",this._strokesPerMinuteVisible);
+        $('#ExampleRaceValuesworkDistance').prop("checked",this._workDistanceVisible);
+        $('#ExampleRaceValuesWorkTime').prop("checked",this._workTimeVisible);
+        $('#ExampleRaceValuesTraining').prop("checked",this._trainingVisible);
+        $('#ExampleRaceValuesDragFactor').prop("checked",this._dragFactorVisible);
+        
+        this._dialogSettings.open();
+      }
+      protected updateSettings() {
+        let changed=false;
+        var value=$("#ExampleRaceValuesSplitTime").prop("checked");
+        if (this._splitTimeVisible!=value ) {
+          this._splitTimeVisible=value;
+          changed=true;
+        }
+        value=$("#ExampleRaceValuesSplitTimeAverage").prop("checked");
+        if (this._splitTimeAverageVisible!=value ) {
+          this._splitTimeAverageVisible=value;
+          changed=true;
+        }
+         /*
+      _strokesPerMinuteVisible =false;
+       _workDistanceVisible=false;
+       _workTimeVisible=false;
+       _trainingVisible=false;
+       _dragFactorVisible=false
+      */
+        value=$("#ExampleRaceValuesStrokesPerMinute").prop("checked");
+        if (this._strokesPerMinuteVisible!=value ) {
+          this._strokesPerMinuteVisible=value;
+          changed=true;
+        }
+        value=$("#ExampleRaceValuesworkDistance").prop("checked");
+        if (this._workDistanceVisible!=value ) {
+          this._workDistanceVisible=value;
+          changed=true;
+        }
+        value=$("#ExampleRaceValuesWorkTime").prop("checked");
+        if (this._workTimeVisible!=value ) {
+          this._workTimeVisible=value;
+          changed=true;
+        }
+        value=$("#ExampleRaceValuesTraining").prop("checked");
+        if (this._trainingVisible!=value ) {
+          this._trainingVisible=value;
+          changed=true;
+        }
+        value=$("#ExampleRaceValuesDragFactor").prop("checked");
+        if (this._dragFactorVisible!=value ) {
+          this._dragFactorVisible=value;
+          changed=true;
+        }
+        if (changed) {
+          this.paint();
+          this.saveExampleRaceValuesState();
+        }
+      }
+     
+      protected getExampleRaceValuesSettings() :ExampleRaceValuesSettings {
+         return {
+           splitTimeVisible: this._splitTimeVisible,
+           splitTimeAverageVisible: this._splitTimeAverageVisible,
+           strokesPerMinuteVisible: this._strokesPerMinuteVisible,
+           workTimeVisible: this._workTimeVisible,
+           workDistanceVisible: this._workDistanceVisible,
+           trainingVisible: this._trainingVisible,
+           dragFactorVisible: this._dragFactorVisible
+        }
+      }
+  
+      protected setExampleRaceValuesSettings(settings : ExampleRaceValuesSettings) {
+        this._splitTimeVisible = settings.splitTimeVisible;
+        this._splitTimeAverageVisible = settings.splitTimeAverageVisible;
+        this._strokesPerMinuteVisible= settings.strokesPerMinuteVisible;
+        this._workTimeVisible=settings.workTimeVisible;
+        this._workDistanceVisible=settings.workDistanceVisible;
+        this._trainingVisible=settings.trainingVisible;
+        this._dragFactorVisible=settings.dragFactorVisible;
+      }
+  
+      protected saveExampleRaceValuesState() {
+        localStorage.setItem("ExampleRaceValuesWidget_settings",JSON.stringify(this.getExampleRaceValuesSettings() ));
+      }
+      protected loadExampleRaceValuesState() {
+        var settingsString=localStorage.getItem("ExampleRaceValuesWidget_settings");
+        var settings : ExampleRaceValuesSettings;
+        if  (settingsString!="undefined" && settingsString!=null && settingsString!="null"  ) {
+          settings=<ExampleRaceValuesSettings> JSON.parse(settingsString);
+          this.setExampleRaceValuesSettings(settings);
+        }
+      }
+      public initControl() {
+        super.initControl();
+  
+        var table=$(`<table id="${this.name}_table" class="table-striped"></table>`);
+        this.$container.append(table);
+        this._table=<HTMLTableElement>(table.get(0));
+  
+      }
+      
+      constructor (controller : dashboard.Controller) {
+        super(controller);
+        this._race = new ExampleRaceValuesRowTogether(this);
+        this.editPropertiesVisible = true;
+      }
+  
+    }
+/*------------------------------------------------------------------------------
+    Create and remove the widgets in the Plugin
+------------------------------------------------------------------------------*/
+    class ExampleRaceValuesPlugin extends ExternalPlugin {
+      public init() {
+        dashboard.widgetRegistry().register(ExampleRaceValuesWidget,'ExampleRaceValuesWidget','Race values example',[MENU_OTHER_WIDGET_GROUP],
+          "Shows values of other rowers example");
+      }
+      public remove() {
+        dashboard.widgetRegistry().deregister('ExampleRaceValuesWidget');
+      }
+    }
+    var plugin = new ExampleRaceValuesPlugin();
+  
+  }
+//=== HTML ===
+<div style="display:none">
+<div id="dialogExampleRaceValuesSettings" title="Settings example">
+  
+    <div class="form-group">
+      <label class="control-label" for="ExampleRaceValuesSplitTime">Split time</label>
+      <div class="controls">
+        <input type="checkbox" id="ExampleRaceValuesSplitTime">
+      </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label" for="ExampleRaceValuesSplitTimeAverage">Split time avg</label>
+        <div class="controls">
+          <input type="checkbox" id="ExampleRaceValuesSplitTimeAverage">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label" for="ExampleRaceValuesStrokesPerMinute">Strokes per minute</label>
+        <div class="controls">
+          <input type="checkbox" id="ExampleRaceValuesStrokesPerMinute">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label" for="ExampleRaceValuesworkDistance">Work distance</label>
+        <div class="controls">
+          <input type="checkbox" id="ExampleRaceValuesworkDistance">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label" for="ExampleRaceValuesWorkTime">Work time</label>
+        <div class="controls">
+          <input type="checkbox" id="ExampleRaceValuesWorkTime">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label" for="ExampleRaceValuesTraining">Training (workout)</label>
+        <div class="controls">
+          <input type="checkbox" id="ExampleRaceValuesTraining">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label" for="ExampleRaceValuesDragFactor">Drag factor</label>
+        <div class="controls">
+          <input type="checkbox" id="ExampleRaceValuesDragFactor">
+        </div>
+    </div>
+    
+</div>
+</div>
+//=== CSS ===
+#ExampleRaceValuesWidget_table {
+ width: 100%;
+}

@@ -1,0 +1,620 @@
+// Ergometer Space example plugin: Map widget example using open layer
+// Map based on open layer
+// Version 1.1. Install it in the app from: https://tijmenvangulik.github.io/Ergometerspace/data/plugins/TijmenVanGulik/Examples/MapWidget.JSON
+//=== TYPESCRIPT ===
+/**
+ * Created by tijmen on 23-12-15.
+ */
+
+namespace tijmenvangulik_examples_MapWidgetExample { //make a name space to prevent mix ups
+    
+
+    interface MapCoordinate {
+        longitude : number;
+        latitude : number;
+        altitude? : number;
+    }
+    interface TrackPoint {
+        longitude : number;
+        latitude : number;
+        distance : number;
+        cumualtiveDistance  : number;
+        heading : number;
+    }
+    interface MapSettings {
+        kmlData : string;
+        rowingZoom : number;
+    }
+    const EPG_MAP = 'EPSG:3857';
+    const EPG_KML = 'EPSG:4326';
+        
+    /*------------------------------------------------------------------------------
+     Simple google earth widget example
+     ------------------------------------------------------------------------------*/
+
+    class MapWidgetExample  extends ergometerWidgets.ErgometerWidget {
+        private _trainingDistance : number;
+        private _workDistance : number;
+        private _updateDelay : number;
+        private _animating : boolean;
+        private _waitingForTimeout : boolean;
+        private _speed : number;
+        private _lastUpdateTime : number;
+        private _animatedDistance : number;
+        private _finished;
+        private _$map : JQuery;
+        private _track : TrackPoint[]=[];
+        private _trackIndex : number = 0;
+        //private _lastWorkTime =0; //used for debugging and going longer than 100 meters
+
+        private _map : ol.Map;
+        private _raceLayer : ol.layer.Vector;
+        private _trackExtent : number[];
+        private _rower : ol.Feature;
+        private _styles;
+        private _kmlData : string = null;
+        private _mapName : string;
+        private _rowingZoom = 17;
+        private _dialogMapSettings : BootstrapDialog;
+
+        public flyToStart(done : ()=>void, duration =2000 ) {
+            if ( this._track && this._track.length>0) {
+                var trackPoint=this._track[0];
+                var currentZoom = this._map.getView().getZoom();
+                this.flyTo([trackPoint.longitude,trackPoint.latitude,0 ],this._rowingZoom,
+                      trackPoint.heading,currentZoom-1,duration,(complete : boolean)=>{
+                        this._animatedDistance=0;
+                        // start it off
+                        this._trackIndex=0;
+                        done(); 
+                        return true;                        
+                      } );
+
+            }
+        }
+        public startAnimation() {
+            if (!this._animating) {
+                this._animating=true;
+                this._animatedDistance=0;
+                this._trackIndex=0;
+                //pass this, the same as in un(), otherwise openlayers can not remove the listener
+                this._map.on('postcompose', this.tickAnimation, this);
+                this._map.render();
+            }
+
+             
+        }
+
+        public stopAnimation() {
+            if (this._animating) {
+                this._animating=false;
+                this._workDistance=0;
+                this._trainingDistance=0;
+                this._map.un('postcompose', this.tickAnimation, this);
+                this.showWholeMap();
+            }
+            this._trackIndex=0;
+        }
+
+        public tickAnimation(event) {
+            
+            if (this._animating && this._track.length>0) {
+                
+                var currentTime = new Date().getTime();
+                var timeSinceLastUpdate : number =0;
+                if (this._lastUpdateTime){
+                    timeSinceLastUpdate = currentTime- this._lastUpdateTime;
+                }
+                var extrapolatedDistance=0;
+                if (this._speed && !this._finished) {
+                    extrapolatedDistance= (this._speed* (timeSinceLastUpdate/1000));
+                }
+                var totalDistanceCalc=this._workDistance+extrapolatedDistance;
+                //take the next track item when moving past the current
+                var currentTrackItem=this._track[this._trackIndex];
+                while (this._trackIndex<this._track.length-1 && totalDistanceCalc>= currentTrackItem.cumualtiveDistance+ currentTrackItem.distance) {
+                    this._trackIndex++;
+                    currentTrackItem=this._track[this._trackIndex];
+                }
+                var heading=currentTrackItem.heading;
+                //calc the relative positon within the current track line
+                var relativeDistance= totalDistanceCalc - currentTrackItem.cumualtiveDistance;
+                if (relativeDistance<0) //do not go backwards
+                    relativeDistance=0;
+                //calc the next coordinate
+                var dest = this.calcNextCoordinate(currentTrackItem.latitude, currentTrackItem.longitude, relativeDistance,
+                    heading);
+    
+                this._animatedDistance += relativeDistance;
+    
+                var view= this._map.getView();
+                var rower_location=ol.proj.fromLonLat([dest.longitude,dest.latitude,0 ]);
+                
+                view.setCenter(rower_location);
+                var rowerPoint= new ol.geom.Point(rower_location);
+                this._rower.setGeometry(rowerPoint);
+                //vectorContext.drawFeature(this._rower, this._styles.rower);
+                //var feature = new ol.Feature(rower_location);
+                //vectorContext.drawFeature(feature, this._styles.rower);
+                
+                this._map.render();
+            }
+            
+        }
+
+        /* Helper functions, courtesy of
+         http://www.movable-type.co.uk/scripts/latlong.html */
+        public calcDistance(lat1 : number, lng1 : number, lat2 : number, lng2 : number) {
+            var a = Math.sin(lat1 * Math.PI / 180) * Math.sin(lat2 * Math.PI / 180);
+            var b = Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.cos((lng2 - lng1) * Math.PI / 180);
+            return 6371000 * Math.acos(a + b);
+        }
+
+        public radians(n) {
+            return n * (Math.PI / 180);
+        }
+        public degrees(n) {
+            return n * (180 / Math.PI);
+        }
+
+        public calcHeading(startLat,startLong,endLat,endLong){
+            startLat = this.radians(startLat);
+            startLong = this.radians(startLong);
+            endLat = this.radians(endLat);
+            endLong = this.radians(endLong);
+
+            var dLong = endLong - startLong;
+
+            var dPhi = Math.log(Math.tan(endLat/2.0+Math.PI/4.0)/Math.tan(startLat/2.0+Math.PI/4.0));
+            if (Math.abs(dLong) > Math.PI){
+                if (dLong > 0.0)
+                    dLong = -(2.0 * Math.PI - dLong);
+                else
+                    dLong = (2.0 * Math.PI + dLong);
+            }
+
+            return (this.degrees(Math.atan2(dLong, dPhi)) + 360.0) % 360.0;
+        }
+
+        public calcNextCoordinate(lat : number, lng : number, dist : number, heading : number) : MapCoordinate {
+            lat *= Math.PI / 180;
+            lng *= Math.PI / 180;
+            heading *= Math.PI / 180;
+            dist /= 6371000; // angular dist
+
+            var lat2 = Math.asin(Math.sin(lat) * Math.cos(dist) +
+                Math.cos(lat) * Math.sin(dist) * Math.cos(heading));
+
+            return {
+                latitude: 180 / Math.PI * lat2,
+                longitude: 180 / Math.PI *
+                (lng + Math.atan2(Math.sin(heading) * Math.sin(dist) * Math.cos(lat2),
+                    Math.cos(dist) - Math.sin(lat) * Math.sin(lat2)))};
+        }
+
+        public initControl() {
+            super.initControl();
+            //make a canvas element within the div of the Erogmeter widget
+            var mapId =this.name+"Map2d";
+            this.$container.append(
+                " <div id='"+mapId+"' class='ExampleMapContainer'></div>");
+            this._$map= $("#"+mapId);
+            this.loadMapState();
+            
+            this.initMap();
+            var self=this;
+            
+            this._dialogMapSettings=dialog.newStandardDialog({
+              title: 'Map settings',
+              message: $('#dialogMapExampleSettings'),
+              onhide: ()=>{
+                this.updateSettings();
+              }
+            });
+		    $('#mapExampleLoadFile').css("visibility", "hidden");
+            $('#mapExampleLoadFileButton').click(function(e) {
+                e.preventDefault();
+                $('#mapExampleLoadFile').trigger('click');
+            });
+            $("#mapExampleLoadFile").change(function(evt) {
+            
+                var files = (<any>evt.target).files;
+                for(var i=0;i<files.length;i++){
+                    var file=files[i];
+                    var reader = new FileReader();
+            
+                    reader.onload = function(e) {
+            
+                        try {
+                            self.loadFromKmlData( (<any>e.target).result);
+            
+                        }
+                        catch (err) {
+                            app.showTopError("Can not read plugin: "+err);
+                            throw err;
+                        }
+            
+                       
+            
+            
+                    };
+            
+                    reader.readAsText(file);
+                }
+            
+            });
+            
+            $("#MapExampleZoom").off("change.mapExample").on("change.mapExample",(eventObject: any) => {
+                $('#MapExampleZoomValue').text(eventObject.value.newValue.toString());
+            });
+            
+        }
+                           
+        public flyTo(locationParm :number[],destZoom: number,heading: number,aboveZoom: number,duration : number,
+                    done : (complete : boolean)=>{}) {
+            var location = ol.proj.fromLonLat(locationParm);
+            
+            var view=this._map.getView();
+            var zoom = view.getZoom();
+            if (!aboveZoom) aboveZoom=zoom;
+            if (!destZoom) destZoom=zoom;
+            
+            var parts = 2;
+            var called = false;
+            function callback(complete) {
+              --parts;
+              if (called) {
+                return;
+              }
+              if (parts === 0 || !complete) {
+                called = true;
+                done(complete);
+              }
+            }
+            view.animate({
+              center: location,
+              duration: duration
+            }, callback);
+            view.animate({
+              zoom: aboveZoom,
+              duration: duration / 2
+            }, {
+              zoom: destZoom,
+              duration: duration / 2,
+              rotation: ((heading+90)/360)*Math.PI * 2
+            }, callback);
+        }
+        public showWholeMap() {
+             if (this._trackExtent) (<any>this._map.getView()).fit(this._trackExtent,{size: this._map.getSize()}); //openlayers 4: fit(extent,options)
+        }
+        public trackLoaded() {
+            this.showWholeMap();
+            this._trackIndex=0;
+            this._animatedDistance=-1;
+            var trackPoint=this._track[this._trackIndex];
+            var rowerPoint= new ol.geom.Point(ol.proj.fromLonLat([trackPoint.longitude,trackPoint.latitude,0]));
+            this._rower.setGeometry(rowerPoint);
+            
+
+        }
+        public setLoadTracEvent() {
+          var self=this;
+          this._raceLayer.once('change', function(evt) {
+              try {
+                  var src=this.getSource();
+                  if (src.getState() == 'ready') {
+                    
+                    var features=src.getFeatures();
+                    if (typeof features === 'undefined' || !features || features.length==0) 
+                       throw 'No features in KML file';
+                    var geometry=features[0].getGeometry();
+                    if (typeof geometry === 'undefined' || !geometry || geometry.length==0)
+                      throw 'No geometry found in KML file';
+                    var coordinates=geometry.getCoordinates();
+                    //a multi line string: use the first line
+                    if (coordinates && coordinates.length==1 && Array.isArray(coordinates[0]) && Array.isArray(coordinates[0][0]))
+                      coordinates=coordinates[0];
+                    if (typeof coordinates === 'undefined' || !coordinates || coordinates.length<2)
+                      throw 'No coordinates found in KML file';
+                    self._trackExtent=geometry.getExtent();
+                    self._track=[];
+                    var cumualtiveDistance=0;
+                    //a track point for every line part, the last coordinate is the end of the last part
+                    for (var i=0;i<coordinates.length-1;i++ ) {
+        
+                        var srcCoor =ol.proj.toLonLat(coordinates[i]);
+                        var nextCoor =ol.proj.toLonLat(coordinates[i+1]);
+        
+                        var distance= self.calcDistance(srcCoor[1],srcCoor[0],nextCoor[1],nextCoor[0]);
+        
+                        var heading=self.calcHeading(srcCoor[1],srcCoor[0],nextCoor[1],nextCoor[0]);
+        
+                        self._track.push({
+                            longitude : srcCoor[0],
+                            latitude : srcCoor[1],
+                            distance : distance,
+                            cumualtiveDistance: cumualtiveDistance,
+                            heading: heading
+                        });
+                        cumualtiveDistance += distance; 
+                    }
+                    if (self._track.length>0)
+                       self.trackLoaded();
+                  }
+               }
+               catch (e) {
+                   self._kmlData=null;
+                   app.showTopError(e);
+               }
+            });            
+        }
+        public initMap() {
+            
+                    
+           //require(["https://openlayers.org/en/v3.20.1/build/ol.js"],
+             //   (ola) => {
+
+               //     ol=ola;
+                    var self = this;
+                    var url='maps/TheBoatRace.kml';
+                    //'http://www.vangulik.org/Ergometer/TheBoatRace.kml'
+                    var projection = ol.proj.get(EPG_MAP);
+                    var mapLayer = new ol.layer.Tile({source: new ol.source.OSM()});
+                    this._styles = {
+                        'rower': new ol.style.Style({
+                          image: new ol.style.Icon({
+                            anchor: [0.5, 0.5],
+                            src: 'images/LogoBW22.png'
+                          })
+                        })}
+                    this._rower = new ol.Feature({
+                        type: 'rower',
+                        geometry: new ol.geom.Point(ol.proj.fromLonLat([-0.212708093427223,51.46670252304421,0]))
+                      });
+                    var rowerLayer = new ol.layer.Vector({
+                        source: new ol.source.Vector({
+                          features: [this._rower]
+                    
+                        }),
+                        style: function(feature) {
+                          // hide geoMarker if animation is active
+                          return self._styles[feature.get('type')];
+                        }
+                      });
+                     
+                    if (this._kmlData) {
+                        this._raceLayer = new ol.layer.Vector();
+                    }
+                    else {
+                      this._mapName='The boat race';
+                      this._raceLayer = new ol.layer.Vector({
+                        source: new ol.source.Vector({
+                          url: url,
+                          format: new ol.format.KML(),
+                    
+                        })
+                      });
+                      
+                    }
+                    this.setLoadTracEvent();
+                    
+                    this._map = new ol.Map({
+                           layers: [mapLayer,this._raceLayer,rowerLayer],
+                            target: this._$map.get(0),
+                            view: new ol.View({
+                              center: ol.proj.fromLonLat([-0.212708093427223,51.46670252304421]),
+                              zoom: 1,
+                              projection: projection
+                              
+                            }),
+                            controls: []
+                        });
+                    if (this._kmlData) {
+       
+                        
+                        this.setRaceLayerFromKmlData();
+
+                        
+                    }
+             //   });
+                    
+
+            
+        }
+
+        public resize() {
+            super.resize();
+
+            this._$map.css({height:(this.$container.innerHeight()-24).toString()+"px"});
+            if (this._map) this._map.updateSize();
+
+        }
+
+        public strokeDataUpdate(strokeData : pm3.StrokeData) {
+            //this._workDistance = strokeData.distance + this._lastWorkTime;
+            this._workDistance = strokeData.distance;
+            this._speed=strokeData.speed;
+            this._lastUpdateTime = new Date().getTime();
+            if (!this._finished && this._speed && this._speed>0) {
+                if (!this._animating) {
+                    this.startAnimation();
+                }
+            }
+            else this.stopAnimation();
+
+        }
+
+        public trainingDataUpdate(trainingData : pm3.TrainingData) {
+
+            if (this._trainingDistance!=trainingData.distance) {
+                this._trainingDistance=trainingData.distance;
+                //get a new high score for the training distance
+                if (trainingData.distance >0 && this._workDistance==0 && !this._animating)
+                    this.flyToStart( ()=>{});
+
+            }
+            var finished=(trainingData.endDistance>0 && trainingData.endDuration>0);
+            if (finished!=this._finished) {
+                this._finished=finished;
+                if (this._finished) {
+                    this.stopAnimation();
+                    //this._lastWorkTime= this._lastWorkTime+ trainingData.endDistance;
+                }
+            }
+
+        }
+        public earthInitialized() {
+            
+        }
+        public loaded() {
+          super.loaded();
+          pm3.monitor.pubsubs.subStrokeDataUpdate(this, this.strokeDataUpdate);
+          pm3.monitor.pubsubs.subTrainingDataUpdate(this, this.trainingDataUpdate);
+        }
+        public beforeUnload() {
+          super.beforeUnload();
+          pm3.monitor.pubsubs.unsubStrokeDataUpdate(this,this.strokeDataUpdate);
+          pm3.monitor.pubsubs.unsubTrainingDataUpdate(this,this.trainingDataUpdate);
+        }
+
+        constructor (controller : dashboard.Controller) {
+            super(controller);
+            this._trainingDistance=0;
+            this._workDistance=0;
+            this._updateDelay = 1000/20; //20 frames per second
+            this._animating =false;
+            this._waitingForTimeout =false;
+            this._speed=0;
+            this._finished=false;
+            this.caption = "Map widget example";
+            this.editPropertiesVisible = true;
+            this.defaultHeight=6;
+            this._track=[];
+        }
+        
+        private setRaceLayerFromKmlData() {
+            var kml = new ol.format.KML();
+            var src=new ol.source.Vector();
+            var features=kml.readFeatures(this._kmlData,{dataProjection:EPG_KML,featureProjection:EPG_MAP  });
+            
+            this._mapName=kml.readName(this._kmlData);
+ 
+            src.addFeatures(features);
+            this._raceLayer.setSource(src);
+        }
+            
+        public loadFromKmlData(kmlData : string) {
+            
+            this.setLoadTracEvent();
+            this._kmlData=kmlData;
+            this.setRaceLayerFromKmlData(); 
+            
+            
+            //var src = this._raceLayer.getSource();
+            //src.clear();
+            //src.addFeatures(features);
+   
+            //this._map.getView().fit(this._raceLayer.getExtent(),this._map.getSize());
+            
+        }
+        public openEditProperties() {
+            $('#exampleMapName').text(this._mapName);
+            $('#exampleMapDistance').text(' ('+this.getTrackDistance().toString()+'m ) ');
+            $('#MapExampleZoom').val(this._rowingZoom.toString());
+            $('#MapExampleZoom').slider({value:this._rowingZoom});
+            $('#MapExampleZoomValue').text(this._rowingZoom.toString());
+
+            this._dialogMapSettings.open();
+        }
+        protected updateSettings() {
+          let newZoom = parseInt( $('#MapExampleZoom').val());
+          if (!isNaN(newZoom) && newZoom!=this._rowingZoom) {
+            this._rowingZoom=newZoom;
+            if (!this._animating) this.flyToStart( ()=>{});
+          }
+          this.saveMapState();
+        }
+    
+        protected getMapSettings() : MapSettings {
+            return {kmlData: this._kmlData,
+                    rowingZoom: this._rowingZoom
+            }    
+        }
+        protected setMapSettings(settings : MapSettings) {
+            this._kmlData = settings.kmlData;
+            this._rowingZoom = settings.rowingZoom || 17;
+        }
+        
+        protected saveMapState() {
+            localStorage.setItem("MapExampleWidget_settings",JSON.stringify(this.getMapSettings() ));
+        }
+        protected loadMapState() {
+            var settingsString=localStorage.getItem("MapExampleWidget_settings");
+            var settings : MapSettings;
+            if  (settingsString!="undefined" && settingsString!=null && settingsString!="null"  ) {
+                settings=<MapSettings> JSON.parse(settingsString);
+                this.setMapSettings(settings);
+            }
+        }
+        protected getTrackDistance() : number {
+            if ( this._track && this._track.length>0)
+               return Math.round(this._track[this._track.length-1].cumualtiveDistance);
+            else return 0;
+        }
+
+
+    }
+    /*------------------------------------------------------------------------------
+     Create and remove the widgets in the Plugin
+     ------------------------------------------------------------------------------*/
+    class ExamplePlugin extends ExternalPlugin {
+
+        public mapsWidget : MapWidgetExample;
+
+
+        public init() {
+            //create the widget(s) on create
+            dashboard.widgetRegistry().register(MapWidgetExample,'tijmenvangulik_examples_MapWidgetExample','Map',['Examples']);
+        }
+        public remove() {
+            //remove the widgets when the plugin is removed
+            dashboard.widgetRegistry().deregister('tijmenvangulik_examples_MapWidgetExample');
+        }
+    }
+
+    var plugin : ExamplePlugin;
+    plugin = new ExamplePlugin();
+
+}
+//=== HTML ===
+<div style="display:none">
+<div id="dialogMapExampleSettings" title="Example map settings" >
+        <div class="control-group">
+           <label class="control-label" >Route</label>
+            <div class="controls" for="mapExampleLoadFileButton">
+               <span id="exampleMapName" ></span>
+               <span id="exampleMapDistance" ></span>
+               <button id="mapExampleLoadFileButton" class="btn btn-default" >Load from KML file</button><input type="file" id="mapExampleLoadFile" >
+            <p class="help-block" >Kml files contain a route can be created using google maps or google earth</p>
+            </div>
+        </div>
+    <div class="control-group">
+        <label class="control-label" for="MapExampleZoom">Rowing zoom</label>
+    
+        <div class="controls" >
+            <span id="MapExampleZoomValue" style="float: left;width: 40px"></span>
+            <input type="text" id="MapExampleZoom" data-provide="slider" data-slider-min="0" data-slider-max="20" data-slider-step="1" data-slider-value="10" data-slider-tooltip="hide">
+        </div>
+    
+    </div>
+
+</div>
+</div>
+//=== CSS ===
+.ExampleMapContainer {
+    padding-top: 20px;
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-bottom:12px;
+}

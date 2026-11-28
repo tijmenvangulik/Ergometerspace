@@ -18,6 +18,8 @@ Fix the errors. Make sure that:
 - widget content is added with `this.$container.append(...)`;
 - only classes, methods and events that exist in the attached `ErgometerApp.d.ts` (or {{definitionsUrl}}) are used.
 
+How plugins work, with example plugins and their complete code: https://tijmenvangulik.github.io/Ergometerspace/PLUGIN_REFERENCE.html
+
 Keep the widget ids and the rest of the plugin the same.
 
 # Answer format (required)

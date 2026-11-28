@@ -6,6 +6,9 @@ show_tile: false
 permalink: PLUGINS.html
 ---
 
+The [plugin reference](PLUGIN_REFERENCE.html) explains how plugins and widgets work and lists the example plugins with
+their complete code. It is also what the AI reads when it writes a plugin for you.
+
 # Development environment
 
 Plugins can be developed within the application. The plugins are written in typescript/javascript. 

@@ -1,0 +1,149 @@
+// Ergometer Space example plugin: Example custom export
+// Demo how to write a custom cxport
+// Version 1.1. Install it in the app from: https://tijmenvangulik.github.io/Ergometerspace/data/plugins/TijmenVanGulik/Examples/CustomExportDemo.json
+//=== TYPESCRIPT ===
+namespace tijmenvangulik_examples_export_demo { //make a name space to prevent mix ups
+
+
+    class ExamplePlugin extends ExternalPlugin {
+        private _oldExport  : any;
+
+        public  exportTcx(exportItem : pm3.WorkoutLogItem) : string {
+
+
+            //Forming first part of the TCX file
+            var TCXcontent = `<?xml version="1.0" encoding="UTF-8"?><TrainingCenterDatabase
+  xsi:schemaLocation="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2 http://www.garmin.com/xmlschemas/TrainingCenterDatabasev2.xsd"
+  xmlns:ns5="http://www.garmin.com/xmlschemas/ActivityGoals/v1"
+  xmlns:ns3="http://www.garmin.com/xmlschemas/ActivityExtension/v2"
+  xmlns:ns2="http://www.garmin.com/xmlschemas/UserProfile/v2"
+  xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns4="http://www.garmin.com/xmlschemas/ProfileExtension/v1">
+  <Activities>
+    <Activity Sport="Other">
+      <Id>${exportItem.timeStampDate.toISOString()}</Id>    
+      <Lap StartTime="${exportItem.timeStampDate.toISOString()}">
+        <TotalTimeSeconds>${exportItem.endDuration/1000}</TotalTimeSeconds>
+        <DistanceMeters>${exportItem.endDistance}</DistanceMeters>
+        <Calories>${Math.round(exportItem.totalCalories)}</Calories>       
+        <TriggerMethod>Distance</TriggerMethod>
+        <Track\>
+`          
+            //the app loads the strokes of the workout (pm3.log.ensureDetails) before it calls an export
+            if (exportItem.strokes) {
+              //Creating TCX trackpoints via iterating across log.strokes 
+              //for ergometer space the timestamp is at the moment loged so the end, substract the duration
+              var startDate = exportItem.timeStampDate.getTime()-exportItem.endDuration;
+              var prefDistance=-1;
+              for(let i = 0; i < exportItem.strokes.length-1; i++){
+                var stroke=exportItem.strokes[i];
+                //make sure that we make some distance for an acurate speed calculation
+                if (stroke.distance>prefDistance+1) {
+                  var timestamp = new Date(startDate+stroke.workTime.getTime());
+                  //make sure there is a map os and if not do not add
+                  var mapPos=ergometerWidgets.mapWidget?ergometerWidgets.mapWidget.distanceToMapPosition(stroke.distance):null;
+                  TCXcontent += `          <Trackpoint>
+            <Time>${timestamp.toISOString()}</Time>
+            ${mapPos?`<Position>
+              <LatitudeDegrees>${mapPos.latitude}</LatitudeDegrees>
+              <LongitudeDegrees>${mapPos.longitude}</LongitudeDegrees>
+            </Position>`:``}           
+            <DistanceMeters>${stroke.distance}</DistanceMeters>
+            ${stroke.heartRate>0?`<HeartRateBpm>
+             <Value>${stroke.heartRate}</Value>
+            </HeartRateBpm>`:``}
+            <Cadence>${stroke.strokesPerMinute}</Cadence>
+            <Extensions>
+              <ns3:TPX>
+                <ns3:Watts>${stroke.power.toString()}</ns3:Watts>            
+              </ns3:TPX>
+            </Extensions>          
+          </Trackpoint>                    
+`
+                }
+                prefDistance=stroke.distance
+              }
+            }
+            
+
+            // adding TCX ending content
+            TCXcontent += `        </Track>
+      </Lap>
+      <Notes>${utilities.htmlEncode(exportItem.description?exportItem.description:"") }</Notes>
+      <Creator xsi:type="Device_t">
+        <Name>--No GPS SELECTED--</Name>
+        <UnitId>0</UnitId>
+        <ProductID>0</ProductID>
+        <Version>
+          <VersionMajor>0</VersionMajor>
+          <VersionMinor>0</VersionMinor>
+          <BuildMajor>1</BuildMajor>
+          <BuildMinor>1</BuildMinor>
+        </Version>
+      </Creator>
+    </Activity>
+   </Activities>
+   <Author xsi:type="Application_t">
+    <Name>Ergometer Space</Name>
+    <Build>
+      <Version>
+        <VersionMajor>5</VersionMajor>
+        <VersionMinor>4</VersionMinor>
+        <BuildMajor>2</BuildMajor>
+        <BuildMinor>0</BuildMinor>
+      </Version>
+    </Build>
+    <LangID>en</LangID>
+    <PartNumber>1</PartNumber>
+  </Author>
+</TrainingCenterDatabase>`
+
+          return TCXcontent
+
+        }
+        public exportCSV(log : pm3.WorkoutLogItem) : string {
+            let exportData=[];
+        
+            var heartRateZones=(Array.isArray(log.heartRateZones) && log.heartRateZones.length==5)?log.heartRateZones:[0,0,0,0,0];
+            
+            var data={
+                training: pm3.getTrainingDataCaption(log),
+                timeStamp: log.timeStampDate,
+                duration: utilities.formatRelativeTime(new Date(log.endDuration)),
+                distance: log.endDistance,
+                drag:log.lastStroke?.dragFactor??0,
+                split: utilities.formatRelativeTime( pm3.calcTrainingDataSplitTime(log) ),
+                description: log.description,
+                heartrate_zone1:utilities.formatRelativeTime(new Date(heartRateZones[4])),
+                heartrate_zone2:utilities.formatRelativeTime(new Date(heartRateZones[3])),
+                heartrate_zone3:utilities.formatRelativeTime(new Date(heartRateZones[2])),
+                heartrate_zone4:utilities.formatRelativeTime(new Date(heartRateZones[1])),
+                heartrate_zone5:utilities.formatRelativeTime(new Date(heartRateZones[0])),
+                totalCalories: log.totalCalories??0,
+                power:log.averagePower??0,
+                strokeCount:log.lastStroke?.strokeCount??0            
+            }            
+            exportData.push(data);
+
+            return utilities.convertArrayOfObjectsToCSV({data: exportData});
+
+        }
+        public init() {
+            pm3.log.registerCustomExport(this,"Demo export garmin tcx","demo.xml","application/xml",this.exportTcx);  
+            pm3.log.registerCustomExport(this,"Demo CSV export","demo.csv","text/csv;charset=utf-8",this.exportCSV);       
+     
+        }
+        public remove() {
+            pm3.log.deRegisterCustomExport(this.exportTcx);
+            pm3.log.deRegisterCustomExport(this.exportCSV);
+        }               
+    }
+
+    var plugin : ExamplePlugin;
+    plugin = new ExamplePlugin();
+    
+}
+//=== HTML ===
+
+//=== CSS ===
+
