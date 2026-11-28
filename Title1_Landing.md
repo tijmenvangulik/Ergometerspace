@@ -188,7 +188,9 @@ permalink: Landing.html
 				<header class="major">
 					<h3>Plugins</h3>
 				</header>
-				<p>Install third party Plugins or create your own plugin to extend the app. Plugins can be created on the ergometer space website.</p>
+				<p>Install third-party plugins or create your own plugin to extend the app.</p>
+				<p>You do not need to be a programmer: describe the widget you want, and the AI chat you already use (ChatGPT, Claude, Gemini, ...) writes the plugin for you. Paste its answer in the app and the new widget is added to your dashboard. Works on a computer, with your own AI account.</p>
+				<p><a href="PLUGINS.html">How to make a plugin</a></p>
 			</div>
 		</div>
 	</section>
