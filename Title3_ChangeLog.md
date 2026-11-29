@@ -6,6 +6,8 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 5.20.3 (web only)
+  - edge webmcp origin trial
 * 5.20.2 (web only)
   - Recording widget improve performance and allow record larger videos
   - Show version in the version changed popup
