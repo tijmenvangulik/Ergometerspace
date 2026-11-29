@@ -6,6 +6,11 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 5.20.2
+  - Recording widget improve performance and allow record larger videos
+  - Show version in the version changed popup
+* 5.20.1
+  - Experimental webMCP support 
 * 5.20.0
   - Allow end users to use (free) ai to generate plugins for adding new functions to the app 
 * 5.19.0 Web, iOS pending, Android
