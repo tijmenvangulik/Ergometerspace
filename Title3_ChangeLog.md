@@ -6,6 +6,9 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 5.20.4
+  - improve 3d rower animation
+  - blade ripple 3d rower
 * 5.20.3 (web only)
   - edge webmcp origin trial
 * 5.20.2 (web only)
