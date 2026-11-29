@@ -41,6 +41,32 @@ to a file, so you can restore it when a plugin breaks something.
 A new plugin that is closed before it has code is removed again. Making plugins with AI is not available in the iOS app,
 and plugins can only be edited on a larger screen.
 
+### With the AI agent of your browser (experimental)
+
+Browsers that support WebMCP (for now Chrome, with Gemini in Chrome) can skip the copy and paste. While the app is
+open, the page offers tools to the AI agent of the browser: list the plugins, make a new one, read the guide and the
+code of a plugin, use new code (it is compiled and started, new widgets are added to the dashboard), read the errors
+and play back rowing data. The code editor does not have to be open; when it is, the agent changes the plugin in the
+editor. Ask the agent to make or change a plugin: it writes the code, fixes the errors and tests it. The first time it
+wants to use code for a plugin, the app asks you to allow it (until you reload the app). The AI dialog shows a note
+when your browser supports this. This is only for the desktop: not in the Android and iOS apps and not in
+mobile browsers.
+
+Gemini in Chrome is not yet available everywhere (for example not in the EU). You can also let Claude (or another MCP
+client) use the tools, through the [WebMCP local relay](https://www.npmjs.com/package/@mcp-b/webmcp-local-relay):
+
+1. Add the relay to your MCP client, for Claude Code:
+   `claude mcp add webmcp-local-relay -- npx -y @mcp-b/webmcp-local-relay@6.2.0 --widget-origin https://ergometer-space.org`
+   (for Claude Desktop add the same command and arguments in its MCP server config). Start a new session afterwards.
+2. In the code editor, open the AI dialog, click **More** at "Without copy and paste" and turn on **Connect to the
+   WebMCP local relay on this computer**. The app remembers it on this device.
+3. The app loads the relay script, which connects to the relay on your computer. Chrome may ask to allow access to the
+   local network.
+4. Ask Claude to make or change a plugin.
+
+The relay script comes from a CDN and runs with the rights of the app, which is why it is only loaded when you turn it
+on.
+
 Tip: in a ChatGPT custom GPT or a Claude Project you can add `ErgometerApp.d.ts` and this page once, so you do not have
 to attach them every time.
 
