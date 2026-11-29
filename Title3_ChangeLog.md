@@ -6,14 +6,14 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
-* 5.20.2
+* 5.20.2 (web only)
   - Recording widget improve performance and allow record larger videos
   - Show version in the version changed popup
-* 5.20.1
+* 5.20.1 (web only)
   - Experimental webMCP support 
-* 5.20.0
+* 5.20.0 (web only)
   - Allow end users to use (free) ai to generate plugins for adding new functions to the app 
-* 5.19.0 Web, iOS pending, Android
+* 5.19.0 Web, iOS , Android
   - Share map with audience
   - fix iOS hangs with white flashing when opened after some thime
   - iOS and android store workouts separate for performance
