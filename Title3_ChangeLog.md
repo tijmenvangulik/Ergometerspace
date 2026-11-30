@@ -6,7 +6,7 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
-* 5.20.5 (web only)
+* 5.20.6 (web only)
   - low poly male rower for other rowers
 * 5.20.4 (web only)
   - improve 3d rower animation
