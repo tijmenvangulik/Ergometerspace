@@ -6,6 +6,9 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 5.20.8 
+  - improved performance 3d widget 
+  - Better observer camera rower tracking
 * 5.20.7 (web only)
   - better blade ripple
   - various 3d race fixes
