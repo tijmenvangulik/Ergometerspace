@@ -53,6 +53,7 @@ Fill in your user name, the room name and the password. Choose "Observer" in the
 You can also fill in these options:
     * Race distance: the distance of the race in meters. You can also set or change it later.
     * Public audience: gives you a link with which anyone can watch the race in a web browser. See [Public audience](#public-audience).
+    * Team boost, same stroke rate and team boost, same power curve: reward teams that row in sync with their captain. See [Team boosts](#team-boosts).
 
 ![Create a private room](Images/CreateRoom.jpg)
 
@@ -145,6 +146,25 @@ Read the document [Connecting to the ergometer](connection.md) on how to connect
 
 ### When team members do not finish at the same time
 A team member who has finished keeps their distance in the team average, also when they reset their ergometer. The boat finishes when the average distance of all team members reaches the race distance. So the team keeps racing until the slower rowers have rowed far enough.
+
+### Team boosts
+The creator of the private room can switch on two team boosts when creating the room:
+* **Same stroke rate:** the team gets more speed while every rower rows the stroke rate of the team captain, with at most 1 stroke per minute difference.
+* **Same power curve:** the team gets more speed while the power curve of every rower matches the curve of the team captain. The legs, trunk and arms parts of the curve are compared, the same way as the power curve advisor does. When you switch this boost on, you can choose how much the curves must match: 90% by default. 95% is what the power curve advisor calls a great stroke; a lower percentage is easier.
+
+For each boost you switch on you also choose its extra speed of the boat: 10% by default (1 to 50%), for example 10% for the same stroke rate and 20% for the same power curve. With both boosts a team gets both extra speeds, so 20% with the defaults. The Teams dialog shows the boosts of the room and their percentages. The race widget and the audience page show the boost next to the team boat while it is on, for example "+10%" or "+20%". The extra distance that a team has won stays, also when the team is no longer in sync.
+
+The boosts need version 5.21.0 of the app or newer. Rowers with an older app do not take part in them (they do not count for the boost and see no "in sync"), and a team captain with an older app gives the team no boost.
+
+All rowers must match. A rower who stops rowing ends the boost, and a team captain without rowers gets no boost.
+
+What you see as a rower:
+* The Pace widget shows "in sync" when your stroke rate matches the stroke rate of your team captain. Otherwise it shows the captain's stroke rate and how much to change, for example "Captain 22 (+2)": row 2 strokes per minute higher ("−2": 2 lower). The Pace widget of the captain only shows "in sync" when all rowers match its stroke rate, and "not in sync" when not.
+* The power curve widget shows the curve of your team captain, and "in sync" when your curve matches it. This replaces the normal "share power curve" option while you row in the team. Because the captain's curve replaces the compare curve, the power curve advisor does not give advice then.
+
+The team captain sees in the same widgets whether all rowers match.
+
+Only a little data is sent for this: the captain sends a small version of its curve to the team, and a rower only tells the captain when its curve starts or stops matching.
 
 ## Solo rower
 
@@ -248,5 +268,3 @@ From the menu you can open the "Teams & room users" dialog. It shows all the use
     The user is connected and you can row together. This happens when the network does not support direct connections: then the communication goes through the central server, which can make the updates a bit slower. Audio is not supported for this user. Using Wi-Fi instead of a mobile connection may help.
   - not connected!
     The user cannot connect at all. Maybe the network itself is down. Check your Wi-Fi, network cables or mobile network.
-
-As an alternative you can create a room with the "Backwards compatible room" option checked. This kind of room has fewer problems with network connections. The disadvantage is that these rooms are much slower and scale less well, which results in slower updates.

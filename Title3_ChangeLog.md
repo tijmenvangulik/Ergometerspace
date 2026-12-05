@@ -6,7 +6,15 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
-* 5.20.8 (web only)
+* 5.21.0 (web only)
+  - Private rooms team rowing boost option when pace is the same
+  - Private rooms team rowing boost option when power curve matches
+  - Bug fix loading dashboards
+  - New default row together dashboard
+  - Login link now supports all new room features
+  - Improve the way team efforts are logged
+  - Number of bug fixes in team rowing
+* 5.20.8 (all platforms)
   - improved performance 3d widget 
   - Better observer camera rower tracking
 * 5.20.7 (web only)
