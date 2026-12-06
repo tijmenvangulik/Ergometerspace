@@ -59,10 +59,11 @@ You can also fill in these options:
 
 Do not log out: when nobody is logged in to the room anymore, the room is removed.
 
-3. Set the race distance and the announcement.
-As room creator you see a bar above the race widget with a pencil button. The pencil button opens the race settings:
+3. Set the race distance, the announcement and the team boosts.
+As room creator you see a bar above the race widget with a pencil button. The pencil button opens the race settings. You can also open them with the "Change race settings" button in the "Teams & room users" dialog:
     * Announcement: a text that is shown above the race to all rowers and to the audience, for example "The race starts at 20:00". Changes are shown directly.
     * Race distance: the distance for all rowers in the room. Teams use it as their race distance. Solo rowers get it set on their ergometer automatically.
+    * Team boosts: the same options as when creating the room, see [Team boosts](#team-boosts). Everyone in the room gets the changes when you save.
 
 ![Race settings with the announcement and the race distance](Images/Announcement.jpg)
 
@@ -148,11 +149,11 @@ Read the document [Connecting to the ergometer](connection.md) on how to connect
 A team member who has finished keeps their distance in the team average, also when they reset their ergometer. The boat finishes when the average distance of all team members reaches the race distance. So the team keeps racing until the slower rowers have rowed far enough.
 
 ### Team boosts
-The creator of the private room can switch on two team boosts when creating the room:
+The creator of the private room can switch on two team boosts when creating the room, and change them later in the race settings:
 * **Same stroke rate:** the team gets more speed while every rower rows the stroke rate of the team captain, with at most 1 stroke per minute difference.
 * **Same power curve:** the team gets more speed while the power curve of every rower matches the curve of the team captain. The legs, trunk and arms parts of the curve are compared, the same way as the power curve advisor does. When you switch this boost on, you can choose how much the curves must match: 90% by default. 95% is what the power curve advisor calls a great stroke; a lower percentage is easier.
 
-For each boost you switch on you also choose its extra speed of the boat: 10% by default (1 to 50%), for example 10% for the same stroke rate and 20% for the same power curve. With both boosts a team gets both extra speeds, so 20% with the defaults. The Teams dialog shows the boosts of the room and their percentages. The race widget and the audience page show the boost next to the team boat while it is on, for example "+10%" or "+20%". The extra distance that a team has won stays, also when the team is no longer in sync.
+For each boost you switch on you also choose its extra speed of the boat: 10% by default (1 to 50%), for example 10% for the same stroke rate and 20% for the same power curve. With both boosts a team gets both extra speeds, so 20% with the defaults. The Teams dialog shows the boosts of the room and their percentages. The creator of the room changes them in the race settings (the "Change race settings" button in the Teams dialog, or the pencil button above the race widget): everyone in the room gets the changes when the creator saves them. The race widget and the audience page show the boost next to the team boat while it is on, for example "+10%" or "+20%". The extra distance that a team has won stays, also when the team is no longer in sync.
 
 The boosts need version 5.21.0 of the app or newer. Rowers with an older app do not take part in them (they do not count for the boost and see no "in sync"), and a team captain with an older app gives the team no boost.
 
@@ -243,7 +244,7 @@ This widget shows the other rowers and teams and the progress of the race. The a
 
 Dashed lines in the water mark the distance in meters.
 
-Above the race you see the announcement and the race distance that the room creator has set. The room creator can change them with the pencil button.
+Above the race you see the announcement and the race distance that the room creator has set. The room creator can change them with the pencil button, which opens the race settings.
 
 ![Race with multiple rowers](<Images/Pasted Graphic 5.png>)
 
@@ -257,7 +258,7 @@ The traffic light helps everybody start at the same time. Click the traffic ligh
 
 ## Values of rowers widget
 
-Shows the details of all the rowers. This is useful for the coach. Not all values are shown by default: in the dashboard edit mode you can choose which columns are shown.
+Shows the details of all the rowers. This is useful for the coach. Not all values are shown by default: in the dashboard edit mode you can choose which columns are shown, and drag a column by its grip to change the order of the columns. When you are not in a room, the widget shows your own values.
 
 # Troubleshooting room connections
 

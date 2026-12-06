@@ -6,6 +6,15 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 5.21.1 (web only)
+  - Allow change team boost after login
+  - values of other rowers widget:
+    - Restyling
+    - Always show current rower values even when not connected to an room
+     - hide name when not connected to room
+   - Allow sort of columns
+  - 3d widget different camera angles config for single rower
+  - Clock widget
 * 5.21.0 (web only)
   - Private rooms team rowing boost option when pace is the same
   - Private rooms team rowing boost option when power curve matches
