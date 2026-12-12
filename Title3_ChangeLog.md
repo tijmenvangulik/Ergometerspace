@@ -6,10 +6,11 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
-* 5.22.0 (all platforms)
+* 5.22.1 (all platforms)
   - Notification widget new more friendly UI
   - Bug fixes notification widget
-  - changed display widget settings icon
+  - Changed display widget settings icon
+  - Dix android usb connect button
 * 5.21.1 (web only)
   - Allow change team boost after login
   - values of other rowers widget:
