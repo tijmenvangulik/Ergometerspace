@@ -10,7 +10,7 @@ permalink: ChangeLog.html
   - Notification widget new more friendly UI
   - Bug fixes notification widget
   - Changed display widget settings icon
-  - Dix android usb connect button
+  - Fix android usb connect button
 * 5.21.1 (web only)
   - Allow change team boost after login
   - values of other rowers widget:
