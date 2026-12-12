@@ -6,6 +6,10 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 5.22.0 (all platforms)
+  - Notification widget new more friendly UI
+  - Bug fixes notification widget
+  - changed display widget settings icon
 * 5.21.1 (web only)
   - Allow change team boost after login
   - values of other rowers widget:
