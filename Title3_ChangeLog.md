@@ -6,6 +6,8 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 5.22.3 (web only)
+  - 3d widget rower rest pose
 * 5.22.2 (web only)
   - updated intro images with latest
 * 5.22.1 (all platforms)
