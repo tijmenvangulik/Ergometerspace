@@ -6,6 +6,12 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.0.0 (web only, native pending)
+  - Private room coaching features which allows you to
+      - Set workout of other rowers (with or without asking) (rower values widget)
+      - send messages to one or rowers (rower values widget)
+  - Allow sorting in the rower values widget
+  - Send workout to Strava is now hidden, because it does not work any more. I need and payed account for sending to Strava and since this is a none commercial project I do want to spend any money on this.
 * 5.22.3 (web only)
   - 3d widget rower rest pose
 * 5.22.2 (web only)
