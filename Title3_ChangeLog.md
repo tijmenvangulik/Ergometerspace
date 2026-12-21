@@ -6,7 +6,10 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
-* 6.0.0 (web only, native pending)
+* 6.1.0 (web only)
+  - Web: Auto backup in local folder
+  - Prepare for concept2 logbook change in january
+* 6.0.0 (all platforms)
   - Private room coaching features which allows you to
       - Set workout of other rowers (with or without asking) (rower values widget)
       - send messages to one or rowers (rower values widget)
