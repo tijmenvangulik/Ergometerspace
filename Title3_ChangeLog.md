@@ -6,6 +6,10 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.1.1
+  - Improved performance blue tooth power curve
+  - Better average power curve
+  - Improve connecting to blue tooth on mobile devices
 * 6.1.0 (web only)
   - Web: Auto backup in local folder
   - Prepare for concept2 logbook change in january
