@@ -6,7 +6,7 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
-* 6.1.5 (web only)
+* 6.1.5 (web ,android, iOS pending)
   - Upload new workouts as Concept2 Verified workouts
 * 6.1.4 (web only)
   - Room websocket connection improvements
