@@ -6,14 +6,14 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
-* 6.1.5
+* 6.1.5 (web only)
   - Upload new workouts as Concept2 Verified workouts
-* 6.1.4
+* 6.1.4 (web only)
   - Room websocket connection improvements
   - Sdd icon for exit room
-* 6.1.3 
+* 6.1.3 (android only)
   - android usb fix
-* 6.1.1
+* 6.1.1 (web only)
   - Improved performance blue tooth power curve
   - Better average power curve
   - Improve connecting to blue tooth on mobile devices
