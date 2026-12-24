@@ -6,6 +6,8 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.1.5
+  - Upload new workouts as Concept2 Verified workouts
 * 6.1.4
   - Room websocket connection improvements
   - Sdd icon for exit room
