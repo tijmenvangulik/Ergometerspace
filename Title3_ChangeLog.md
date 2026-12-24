@@ -6,6 +6,11 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.1.4
+  - Room websocket connection improvements
+  - Sdd icon for exit room
+* 6.1.3 
+  - android usb fix
 * 6.1.1
   - Improved performance blue tooth power curve
   - Better average power curve
