@@ -6,6 +6,8 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.1.6 web only
+   - Minor UI changes
 * 6.1.5 (all platforms)
   - Upload new workouts as Concept2 Verified workouts
 * 6.1.4 (web only)
