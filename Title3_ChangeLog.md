@@ -6,7 +6,7 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
-* New plugin: 3D rowing game Stillwater
+* New plugin: 3D rowing game Stillwater (updated to version 2.0)
    - Row through the 3D worlds of the open source game Stillwater, the ergometer moves the boat. Install it with Plugins, Add from web.
      Original game by traverseda: [traverseda.github.io/rowing](https://traverseda.github.io/rowing/)
 * 6.1.6 web only
