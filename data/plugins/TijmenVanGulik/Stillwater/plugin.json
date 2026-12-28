@@ -1,0 +1,8 @@
+{
+  "id": "tijmenvangulik_rowing3d",
+  "name": "3D rowing game Stillwater",
+  "description": "Row through the 3D worlds of the open source game Stillwater. The ergometer moves the boat. Game by traverseda: https://traverseda.github.io/rowing/ . Needs an internet connection.",
+  "version": "2.0",
+  "author": "Tijmen van Gulik (plugin), traverseda (game)",
+  "url": "https://tijmenvangulik.github.io/Ergometerspace/data/plugins/TijmenVanGulik/Stillwater/Rowing3dGame.json"
+}

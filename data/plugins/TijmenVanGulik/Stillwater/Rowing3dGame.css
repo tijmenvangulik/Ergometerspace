@@ -1,0 +1,14 @@
+.rowing3d {position:absolute; top:0; right:0; bottom:0; left:0; overflow:hidden; background:#0c1e2b;}
+.rowing3d iframe {display:block; width:100%; height:100%; border:0;}
+/* in edit mode the mouse is for moving and resizing the widget */
+.widget-edit-mode .rowing3d {pointer-events:none;}
+.rowing3d-start {position:absolute; top:0; right:0; bottom:0; left:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background-size:cover; background-position:center; text-align:center;}
+.rowing3d-credit {margin-top:16px; padding:0 12px; color:#fff7e6; font-size:13px;}
+.rowing3d-credit a {color:#ffc693; text-decoration:underline;}
+.rowing3d-start .btn {margin:4px;}
+.rowing3d-info {margin-bottom:8px; color:#fff7e6; font-size:16px;}
+.rowing3d-fullscreen, .rowing3d-window {position:absolute; right:10px; bottom:10px; width:44px; height:44px; padding:0; font-size:22px; line-height:42px; color:#fff7e6; background:#102942cc; border:1px solid #ffffff66; border-radius:50%;}
+.rowing3d-window {right:62px;}
+.rowing3d-filled {position:fixed; z-index:2000;}
+/* above the toolbar of the app */
+.grid-stack > .grid-stack-item > .grid-stack-item-content.rowing3d-filled-widget {z-index:2000 !important; overflow:visible !important;}
