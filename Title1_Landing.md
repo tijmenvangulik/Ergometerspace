@@ -92,6 +92,20 @@ permalink: Landing.html
 	</section>
 	<section>
 		<div href="generic.html" class="image">
+			<img src="assets/images/Stillwater.jpg" alt="Rowing in the 3D game Stillwater under the northern lights" data-position="center center" />
+		</div>
+		<div class="content">
+			<div class="inner">
+				<header class="major">
+					<h3>Stillwater 3D rowing</h3>
+				</header>
+				<p>Row through the 3D worlds of the open source game Stillwater. Your ergometer moves the boat: it goes as fast as you row and follows the route by itself. Show it in your dashboard, full screen or in a separate window on a second screen. Needs an internet connection.</p>
+				<p>Game by traverseda: <a href="https://traverseda.github.io/rowing/">traverseda.github.io/rowing</a></p>
+			</div>
+		</div>
+	</section>
+	<section>
+		<div href="generic.html" class="image">
 			<img src="assets/images/ChipErgo.jpg" alt="" data-position="center center" />
 		</div>
 		<div class="content">
