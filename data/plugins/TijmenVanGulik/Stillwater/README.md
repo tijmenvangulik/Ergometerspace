@@ -1,3 +1,9 @@
+---
+layout: pageContent
+title: Team rowing
+nav-menu: false
+show_tile: false
+---
 # 3D rowing game Stillwater
 
 Plugin for Ergometer Space that shows the open source game
