@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 21 900 900" width="900" height="900" font-family="Helvetica,Arial,sans-serif">
+<rect width="900" height="940" fill="#090f18"/>
+<rect x="170" y="110" width="560" height="722" fill="#152436" stroke="#2b3f55" stroke-width="2"/>
+<text x="194" y="156" font-size="26" font-weight="700" fill="#EBEBEB">Select workout</text>
+<rect x="626" y="130" width="80" height="36" fill="none" stroke="#7598b6" stroke-width="2"/><text x="666" y="155" font-size="20" fill="#7598b6" text-anchor="middle">+ New</text>
+<line x1="170" y1="184" x2="730" y2="184" stroke="#2b3f55" stroke-width="2"/>
+<text x="194" y="224" font-size="17" letter-spacing="1.5" fill="#a3b3c2">STARRED</text>
+<path transform="translate(190,256) scale(1.25)" d="M12 17.75l-6.17 3.24 1.18-6.87-5-4.87 6.9-1 3.09-6.25 3.09 6.25 6.9 1-5 4.87 1.18 6.87z" fill="#f0c45a" stroke="#f0c45a" stroke-width="2" stroke-linejoin="round"/>
+<text x="236" y="274" font-size="22" font-weight="700" fill="#EBEBEB">Monday ladder</text><text x="706" y="274" font-size="19" fill="#a3b3c2" text-anchor="end">≈ 26 min</text>
+<rect x="236.0" y="288" width="34.5" height="10" fill="#7598b6"/>
+<rect x="272.5" y="288" width="18.0" height="10" fill="#33475c"/>
+<rect x="292.4" y="288" width="68.9" height="10" fill="#7598b6"/>
+<rect x="363.4" y="288" width="36.0" height="10" fill="#33475c"/>
+<rect x="401.3" y="288" width="103.4" height="10" fill="#7598b6"/>
+<rect x="506.7" y="288" width="53.9" height="10" fill="#33475c"/>
+<rect x="562.7" y="288" width="68.9" height="10" fill="#7598b6"/>
+<rect x="633.6" y="288" width="36.0" height="10" fill="#33475c"/>
+<rect x="671.5" y="288" width="34.5" height="10" fill="#7598b6"/>
+<line x1="170" y1="316" x2="730" y2="316" stroke="#2b3f55"/>
+<path transform="translate(190,334) scale(1.25)" d="M12 17.75l-6.17 3.24 1.18-6.87-5-4.87 6.9-1 3.09-6.25 3.09 6.25 6.9 1-5 4.87 1.18 6.87z" fill="#f0c45a" stroke="#f0c45a" stroke-width="2" stroke-linejoin="round"/>
+<text x="236" y="352" font-size="22" font-weight="700" fill="#EBEBEB">8×500m / 1:00r</text><text x="706" y="352" font-size="19" fill="#a3b3c2" text-anchor="end">≈ 23 min</text>
+<rect x="236.0" y="366" width="37.9" height="10" fill="#7598b6"/>
+<rect x="275.9" y="366" width="19.8" height="10" fill="#33475c"/>
+<rect x="297.7" y="366" width="37.9" height="10" fill="#7598b6"/>
+<rect x="337.7" y="366" width="19.8" height="10" fill="#33475c"/>
+<rect x="359.4" y="366" width="37.9" height="10" fill="#7598b6"/>
+<rect x="399.4" y="366" width="19.8" height="10" fill="#33475c"/>
+<rect x="421.2" y="366" width="37.9" height="10" fill="#7598b6"/>
+<rect x="461.1" y="366" width="19.8" height="10" fill="#33475c"/>
+<rect x="482.9" y="366" width="37.9" height="10" fill="#7598b6"/>
+<rect x="522.8" y="366" width="19.8" height="10" fill="#33475c"/>
+<rect x="544.6" y="366" width="37.9" height="10" fill="#7598b6"/>
+<rect x="584.6" y="366" width="19.8" height="10" fill="#33475c"/>
+<rect x="606.3" y="366" width="37.9" height="10" fill="#7598b6"/>
+<rect x="646.3" y="366" width="19.8" height="10" fill="#33475c"/>
+<rect x="668.1" y="366" width="37.9" height="10" fill="#7598b6"/>
+<line x1="170" y1="394" x2="730" y2="394" stroke="#2b3f55"/>
+<path transform="translate(190,412) scale(1.25)" d="M12 17.75l-6.17 3.24 1.18-6.87-5-4.87 6.9-1 3.09-6.25 3.09 6.25 6.9 1-5 4.87 1.18 6.87z" fill="#f0c45a" stroke="#f0c45a" stroke-width="2" stroke-linejoin="round"/>
+<text x="236" y="430" font-size="22" font-weight="700" fill="#EBEBEB">2000m</text><text x="706" y="430" font-size="19" fill="#a3b3c2" text-anchor="end">2,000 m</text>
+<rect x="236.0" y="444" width="470.0" height="10" fill="#7598b6"/>
+<line x1="170" y1="472" x2="730" y2="472" stroke="#2b3f55"/>
+<text x="194" y="506" font-size="17" letter-spacing="1.5" fill="#a3b3c2">RECENT</text>
+<path transform="translate(190,538) scale(1.25)" d="M12 17.75l-6.17 3.24 1.18-6.87-5-4.87 6.9-1 3.09-6.25 3.09 6.25 6.9 1-5 4.87 1.18 6.87z" fill="none" stroke="#a3b3c2" stroke-width="2" stroke-linejoin="round"/>
+<text x="236" y="556" font-size="22" font-weight="700" fill="#EBEBEB">30:00</text><text x="706" y="556" font-size="19" fill="#a3b3c2" text-anchor="end">30:00</text>
+<rect x="236.0" y="570" width="470.0" height="10" fill="#7598b6"/>
+<line x1="170" y1="598" x2="730" y2="598" stroke="#2b3f55"/>
+<path transform="translate(190,616) scale(1.25)" d="M12 17.75l-6.17 3.24 1.18-6.87-5-4.87 6.9-1 3.09-6.25 3.09 6.25 6.9 1-5 4.87 1.18 6.87z" fill="none" stroke="#a3b3c2" stroke-width="2" stroke-linejoin="round"/>
+<text x="236" y="634" font-size="22" font-weight="700" fill="#EBEBEB">4×1000m / 2:00r</text><text x="706" y="634" font-size="19" fill="#a3b3c2" text-anchor="end">≈ 24 min</text>
+<rect x="236.0" y="648" width="82.3" height="10" fill="#7598b6"/>
+<rect x="320.3" y="648" width="42.9" height="10" fill="#33475c"/>
+<rect x="365.2" y="648" width="82.3" height="10" fill="#7598b6"/>
+<rect x="449.5" y="648" width="42.9" height="10" fill="#33475c"/>
+<rect x="494.5" y="648" width="82.3" height="10" fill="#7598b6"/>
+<rect x="578.8" y="648" width="42.9" height="10" fill="#33475c"/>
+<rect x="623.7" y="648" width="82.3" height="10" fill="#7598b6"/>
+<line x1="170" y1="676" x2="730" y2="676" stroke="#2b3f55"/>
+<path transform="translate(190,694) scale(1.25)" d="M12 17.75l-6.17 3.24 1.18-6.87-5-4.87 6.9-1 3.09-6.25 3.09 6.25 6.9 1-5 4.87 1.18 6.87z" fill="none" stroke="#a3b3c2" stroke-width="2" stroke-linejoin="round"/>
+<text x="236" y="712" font-size="22" font-weight="700" fill="#EBEBEB">3×10:00 / 2:00r</text><text x="706" y="712" font-size="19" fill="#a3b3c2" text-anchor="end">≈ 34 min</text>
+<rect x="236.0" y="726" width="135.9" height="10" fill="#7598b6"/>
+<rect x="373.9" y="726" width="27.2" height="10" fill="#33475c"/>
+<rect x="403.1" y="726" width="135.9" height="10" fill="#7598b6"/>
+<rect x="540.9" y="726" width="27.2" height="10" fill="#33475c"/>
+<rect x="570.1" y="726" width="135.9" height="10" fill="#7598b6"/>
+<line x1="170" y1="754" x2="730" y2="754" stroke="#2b3f55"/>
+<path transform="translate(190,772) scale(1.25)" d="M12 17.75l-6.17 3.24 1.18-6.87-5-4.87 6.9-1 3.09-6.25 3.09 6.25 6.9 1-5 4.87 1.18 6.87z" fill="none" stroke="#a3b3c2" stroke-width="2" stroke-linejoin="round"/>
+<text x="236" y="790" font-size="22" font-weight="700" fill="#EBEBEB">5000m</text><text x="706" y="790" font-size="19" fill="#a3b3c2" text-anchor="end">5,000 m</text>
+<rect x="236.0" y="804" width="470.0" height="10" fill="#7598b6"/>
+<line x1="170" y1="832" x2="730" y2="832" stroke="#2b3f55"/>
+</svg>
