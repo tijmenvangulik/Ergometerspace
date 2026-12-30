@@ -6,6 +6,8 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.3.1 web only
+   - 6.3.1 allow pop out 3d widget for second screen
 * 6.3.0 web only
    -  3d widget: New city race with rowing club with much more detail
    -  3d widget: Island in shark game
