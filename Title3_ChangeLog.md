@@ -6,6 +6,10 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.3.0 web only
+   -  3d widget: New city race with rowing club with much more detail
+   -  3d widget: Island in shark game
+   -  3d widget: Improved wave rower
 * 6.2.0 (all platforms, iOS review pending)
    - New widget: Stillwater 3D rowing
       Row through the 3D worlds of the open source game Stillwater, the ergometer moves the boat. Add it to your dashboard from the widget menu, group Animation. It needs an internet connection.
