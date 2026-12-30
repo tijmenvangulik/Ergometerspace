@@ -6,6 +6,9 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.3.3 web only
+  - Make the city more alive
+  - The new city with boat house is now the default 
 * 6.3.2 web only
   - 3d widget: better fly to rower at start
 * 6.3.1 web only
