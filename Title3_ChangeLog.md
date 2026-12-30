@@ -6,6 +6,8 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.3.4 web only
+  - High resolution option in 3d widget (works good with v3)
 * 6.3.3 web only
   - Make the city more alive
   - The new city with boat house is now the default 
