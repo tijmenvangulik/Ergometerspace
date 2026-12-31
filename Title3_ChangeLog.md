@@ -6,6 +6,8 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.3.5 web, native pending
+  - Fix different camera speed on mobile devices
 * 6.3.4 web only
   - High resolution option in 3d widget (works good with v3)
 * 6.3.3 web only
