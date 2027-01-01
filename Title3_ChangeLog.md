@@ -6,6 +6,9 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.3.8
+  - Increase update rate for blue tooth but limit sending online data
+  - 3d city clouds 
 * 6.3.7 more detailed city
   - 3d widget more detailed city
 * 6.3.5 web, native pending
