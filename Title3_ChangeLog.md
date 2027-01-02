@@ -6,6 +6,10 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
+* 6.3.9
+  - Fix problem with USB just row not always added to log
+  - USB training data changes more quickly detected
+  - Skip first power curve (which is always incomplete)
 * 6.3.8
   - Increase update rate for blue tooth but limit sending online data
   - 3d city clouds 

@@ -182,7 +182,7 @@ permalink: Landing.html
 	</section>
 	<section>
 		<div href="generic.html" class="image">
-			<img src="assets/images/3DRowing.jpg" alt="" data-position="25% 25%" />
+			<img src="assets/images/3dRowingPaceBoat.jpg" alt="" data-position="25% 25%" />
 		</div>
 		<div class="content">
 			<div class="inner">
