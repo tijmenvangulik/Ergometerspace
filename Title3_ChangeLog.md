@@ -6,7 +6,7 @@ show_tile: true
 image: assets/images/PowerCurve.jpg
 permalink: ChangeLog.html
 --- 
-* 6.3.9
+* 6.3.9, native pending
   - Fix problem with USB just row not always added to log
   - USB training data changes more quickly detected
   - Skip first power curve (which is always incomplete)
@@ -15,7 +15,7 @@ permalink: ChangeLog.html
   - 3d city clouds 
 * 6.3.7 more detailed city
   - 3d widget more detailed city
-* 6.3.5 web, native pending
+* 6.3.5 web, native
   - Fix different camera speed on mobile devices
 * 6.3.4 web only
   - High resolution option in 3d widget (works good with v3)
